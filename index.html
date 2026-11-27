@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Islam Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ==================== WELCOME PAGE ==================== -->
+        <section id="welcome-page" class="page active">
+            <div class="welcome-container">
+                <div class="glass-card welcome-card">
+                    <img src="assets/logo.svg" alt="Daily Islam Tracker Logo" class="welcome-logo">
+                    <h1 class="app-title">Daily Islam Tracker</h1>
+                    <h2 class="welcome-heading">Welcome to Daily Islam Tracker</h2>
+                    <p class="welcome-subtitle">Build consistency in your daily prayers.</p>
+                    <div class="name-input-wrapper">
+                        <label for="username-input" class="sr-only">Enter Your Name</label>
+                        <input type="text" id="username-input" placeholder="Enter Your Name" class="username-input" autocomplete="name" maxlength="50">
+                        <p id="welcome-error" class="error-message" role="alert"></p>
+                        <button id="get-started-btn" class="btn btn-primary">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== LOADING PAGE ==================== -->
+        <section id="loading-page" class="page">
+            <div class="loading-container">
+                <div class="glass-card loading-card">
+                    <img src="assets/prayer-animation.svg" alt="Prayer Animation" class="prayer-animation">
+                    <h2 class="loading-title">Assalamu Alaikum</h2>
+                    <p class="loading-subtitle">Your prayer journey begins.</p>
+                    <div class="loading-spinner" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MAIN APP (with navigation) ==================== -->
+        <div id="main-app" class="main-app" style="display: none;">
+
+            <!-- Sidebar Navigation -->
+            <nav id="sidebar" class="sidebar" aria-label="Main navigation">
+                <div class="sidebar-brand">
+                    <img src="assets/logo.svg" alt="" class="brand-icon">
+                    <span>Daily Islam Tracker</span>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-item active" data-page="dashboard-page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        <span>Dashboard</span>
+                    </a></li>
+                    <li><a href="#" class="nav-item" data-page="my-trackers-page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        <span>My Trackers</span>
+                    </a></li>
+                    <li><a href="#" class="nav-item" data-page="analytics-page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        <span>Analyze Prayers</span>
+                    </a></li>
+                    <li><a href="#" class="nav-item" data-page="history-page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>History</span>
+                    </a></li>
+                    <li><a href="#" class="nav-item" data-page="settings-page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span>Settings</span>
+                    </a></li>
+                </ul>
+                <button id="logout-btn" class="logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Logout</span>
+                </button>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="main-area">
+                <!-- Top Bar -->
+                <header class="top-bar">
+                    <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="top-bar-info">
+                        <div class="greeting" id="user-greeting"></div>
+                        <div class="date-info" id="date-info"></div>
+                    </div>
+                    <div class="live-clock" id="live-clock" aria-label="Current time"></div>
+                </header>
+
+                <!-- ==================== DASHBOARD PAGE ==================== -->
+                <section id="dashboard-page" class="content-page active">
+                    <div class="page-header">
+                        <h1>Your Prayer Trackers</h1>
+                        <p>Build consistency, one prayer at a time.</p>
+                    </div>
+                    <div class="dashboard-actions">
+                        <button id="plus-btn" class="plus-btn" aria-label="Create new tracker">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                        <div class="action-labels">
+                            <strong>Create Your Prayer Tracker</strong>
+                            <span>Click + to add a new tracker</span>
+                        </div>
+                    </div>
+                    <div id="trackers-grid" class="trackers-grid"></div>
+                </section>
+
+                <!-- ==================== TRACKER DETAIL PAGE ==================== -->
+                <section id="tracker-detail-page" class="content-page">
+                    <div class="page-header detail-header">
+                        <button class="back-btn" data-back="dashboard-page">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                            Back
+                        </button>
+                        <h1 id="detail-title">Today's Prayer Tracker</h1>
+                        <p id="detail-date"></p>
+                    </div>
+                    <div id="daily-checklist" class="daily-checklist"></div>
+                    <div id="detail-progress" class="detail-progress"></div>
+                    <div class="date-navigation">
+                        <button id="prev-date-btn" class="btn btn-secondary">← Previous Day</button>
+                        <button id="today-btn" class="btn btn-secondary">Today</button>
+                        <button id="next-date-btn" class="btn btn-secondary">Next Day →</button>
+                    </div>
+                </section>
+
+                <!-- ==================== MY TRACKERS PAGE ==================== -->
+                <section id="my-trackers-page" class="content-page">
+                    <div class="page-header">
+                        <h1>My Trackers</h1>
+                        <p>Manage all your prayer trackers.</p>
+                    </div>
+                    <div id="trackers-list" class="trackers-list"></div>
+                </section>
+
+                <!-- ==================== ANALYTICS PAGE ==================== -->
+                <section id="analytics-page" class="content-page">
+                    <div class="page-header">
+                        <h1>Analyze Your Prayers</h1>
+                        <p>Insights from your actual tracking data.</p>
+                    </div>
+                    <div class="analytics-filters" id="analytics-filters">
+                        <button class="filter-btn active" data-filter="today">Today</button>
+                        <button class="filter-btn" data-filter="week">This Week</button>
+                        <button class="filter-btn" data-filter="month">This Month</button>
+                        <button class="filter-btn" data-filter="year">This Year</button>
+                        <button class="filter-btn" data-filter="all">All Time</button>
+                        <div class="custom-range">
+                            <input type="date" id="analytics-start" aria-label="Start date">
+                            <span>to</span>
+                            <input type="date" id="analytics-end" aria-label="End date">
+                            <button id="apply-custom-filter" class="btn btn-small">Apply</button>
+                        </div>
+                    </div>
+                    <div id="summary-stats" class="summary-stats"></div>
+                    <div id="prayer-stats" class="prayer-stats"></div>
+                    <div id="charts-container" class="charts-container"></div>
+                </section>
+
+                <!-- ==================== HISTORY PAGE ==================== -->
+                <section id="history-page" class="content-page">
+                    <div class="page-header">
+                        <h1>History</h1>
+                        <p>Review your past prayer records.</p>
+                    </div>
+                    <div class="history-filters" id="history-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="week">This Week</button>
+                        <button class="filter-btn" data-filter="month">This Month</button>
+                        <button class="filter-btn" data-filter="year">This Year</button>
+                        <input type="date" id="history-date-filter" aria-label="Filter by date">
+                    </div>
+                    <div id="history-list" class="history-list"></div>
+                </section>
+
+                <!-- ==================== SETTINGS PAGE ==================== -->
+                <section id="settings-page" class="content-page">
+                    <div class="page-header">
+                        <h1>Settings</h1>
+                        <p>Manage your profile, trackers, and backups.</p>
+                    </div>
+                    <div class="settings-container">
+                        <div class="setting-section">
+                            <h3>Edit Username</h3>
+                            <div class="username-setting">
+                                <span id="current-username" class="username-display"></span>
+                                <button id="edit-username-btn" class="btn btn-small">Edit</button>
+                            </div>
+                            <div id="username-edit-form" class="username-edit-form" style="display: none;">
+                                <input type="text" id="new-username-input" placeholder="Enter new name" maxlength="50">
+                                <button id="save-username-btn" class="btn btn-small">Save</button>
+                                <button id="cancel-username-btn" class="btn btn-small">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="setting-section">
+                            <h3>Manage Trackers</h3>
+                            <p>Pause, resume, stop, or delete your trackers.</p>
+                            <div id="settings-trackers-list" class="settings-trackers-list"></div>
+                        </div>
+                        <div class="setting-section">
+                            <h3>Backup & Export</h3>
+                            <p class="settings-note">Data is stored in this browser's LocalStorage. It does not sync between devices or browsers.</p>
+                            <div class="backup-buttons">
+                                <button id="export-json-btn" class="btn btn-secondary">Export JSON Backup</button>
+                                <button id="import-json-btn" class="btn btn-secondary">Import JSON Backup</button>
+                                <button id="export-csv-btn" class="btn btn-secondary">Export CSV History</button>
+                                <input type="file" id="import-file-input" accept=".json" style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ==================== CREATE TRACKER MODAL ==================== -->
+        <div id="create-tracker-modal" class="modal" aria-hidden="true">
+            <div class="modal-overlay"></div>
+            <div class="modal-content glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+                <h2 id="modal-title">Create Your Prayer Tracker</h2>
+                <form id="create-tracker-form">
+                    <div class="form-section">
+                        <h3>Enter Your Tracker</h3>
+                        <p class="form-hint">Select the prayers you want to track.</p>
+                        <div class="prayer-checkboxes">
+                            <label class="checkbox-label"><input type="checkbox" name="prayers" value="Fajr"><span class="checkmark"></span> Fajr</label>
+                            <label class="checkbox-label"><input type="checkbox" name="prayers" value="Dhuhr"><span class="checkmark"></span> Dhuhr</label>
+                            <label class="checkbox-label"><input type="checkbox" name="prayers" value="Asr"><span class="checkmark"></span> Asr</label>
+                            <label class="checkbox-label"><input type="checkbox" name="prayers" value="Maghrib"><span class="checkmark"></span> Maghrib</label>
+                            <label class="checkbox-label"><input type="checkbox" name="prayers" value="Isha"><span class="checkmark"></span> Isha</label>
+                        </div>
+                        <p id="prayer-error" class="error-message" role="alert"></p>
+                    </div>
+                    <div class="form-section">
+                        <h3>Select Tracking Duration</h3>
+                        <div class="duration-options">
+                            <label class="radio-label"><input type="radio" name="duration" value="weekly"><span>Weekly</span></label>
+                            <label class="radio-label"><input type="radio" name="duration" value="monthly"><span>Monthly</span></label>
+                            <label class="radio-label"><input type="radio" name="duration" value="yearly"><span>Yearly</span></label>
+                            <label class="radio-label"><input type="radio" name="duration" value="never" checked><span>Never Ending</span></label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Tracker</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== CONFIRMATION MODAL ==================== -->
+        <div id="confirm-modal" class="modal" aria-hidden="true">
+            <div class="modal-overlay"></div>
+            <div class="modal-content glass-card confirm-content" role="alertdialog" aria-modal="true">
+                <h2 id="confirm-title">Confirm Action</h2>
+                <p id="confirm-message"></p>
+                <div class="confirm-buttons">
+                    <button id="confirm-cancel" class="btn btn-secondary">Cancel</button>
+                    <button id="confirm-ok" class="btn btn-danger">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TOAST NOTIFICATION ==================== -->
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
